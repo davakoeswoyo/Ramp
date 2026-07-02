@@ -1,0 +1,31 @@
+{
+    "name": "com.unity.adaptiveperformance.google.android",
+    "displayName":"Adaptive Performance Android",
+    "version": "6.0.0",
+    "unity": "6000.0",
+    "description": "The Adaptive Performance Android package provides the Adaptive Performance subsystem for Android platforms and works in combination with Adaptive Performance. \n\nBy installing this package, you agree to the terms and conditions of the Unity End User License Agreement found under \"View licenses\" above.",
+    "keywords": [
+        "mobile",
+        "adaptive",
+        "performance",
+        "utility",
+        "utilities",
+        "core",
+        "google",
+        "ap",
+        "provider",
+        "subsystem",
+        "gamesdk",
+        "VRR",
+        "indexer",
+        "scaler",
+        "boost",
+        "profiles",
+        "cluster",
+        "clusterinfo"
+    ],
+    "dependencies": {
+        "com.unity.modules.adaptiveperformance" : "1.0.0",
+        "com.unity.modules.androidjni": "1.0.0"
+    }
+}

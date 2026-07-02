@@ -28,6 +28,12 @@
 # Visual Studio cache directory
 .vs/
 
+# JetBrains IDE files
+.idea/
+
+# Unity UI Toolkit generated schema files
+/UIElementsSchema/
+
 # Gradle cache directory
 .gradle/
 
