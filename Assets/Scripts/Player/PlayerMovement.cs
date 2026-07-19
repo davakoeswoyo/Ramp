@@ -27,6 +27,7 @@ public class PlayerMovement : MonoBehaviour
         MovePlayer();
         TurnPlayer();
         ApplyAirDrag();
+        ClampSpeed();
     }
 
     void OnEnable()
@@ -41,8 +42,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void CheckGroundStatus()
     {
-        Collider[] colliders = Physics.OverlapSphere(transform.position, _groundCheckRadius, groundLayer);
-        _isGrounded = colliders.Length > 0;
+        _isGrounded = Physics.CheckSphere(transform.position, _groundCheckRadius, groundLayer, QueryTriggerInteraction.Ignore);
     }
     
     private void MovePlayer()
@@ -71,6 +71,17 @@ public class PlayerMovement : MonoBehaviour
         velocity.z *= airDrag;
         _rigidbody.linearVelocity = velocity;
     }
+
+    private void ClampSpeed()
+    {
+        Vector3 velocity = _rigidbody.linearVelocity;
+        float maxSpeedSquared = maxSpeed * maxSpeed;
+
+        if (velocity.sqrMagnitude <= maxSpeedSquared)
+            return;
+
+        _rigidbody.linearVelocity = velocity.normalized * maxSpeed;
+    }
     
     public void ApplyBoost()
     {
@@ -88,5 +99,6 @@ public class PlayerMovement : MonoBehaviour
         yield return new WaitForSeconds(1f);
         
         ApplyBoost();
+        _delayedboostCoroutine = null;
     }
 }

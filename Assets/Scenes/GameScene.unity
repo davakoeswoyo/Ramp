@@ -432,7 +432,6 @@ GameObject:
   - component: {fileID: 127221600}
   - component: {fileID: 127221599}
   - component: {fileID: 127221598}
-  - component: {fileID: 127221601}
   m_Layer: 5
   m_Name: AdButton
   m_TagString: Untagged
@@ -543,20 +542,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 127221596}
   m_CullTransparentMesh: 1
---- !u!114 &127221601
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 127221596}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4f24b179ea6174e4ba79bb7808333ed2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _showAdButton: {fileID: 127221598}
-  _androidAdUnitId: Rewarded_Android
 --- !u!1 &176591922 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1302496714917441471, guid: 4ab0b5bca4d3c394f8f55b2ef6a2e3f6,
@@ -1661,7 +1646,7 @@ MonoBehaviour:
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
   m_RenderPostProcessing: 1
-  m_Antialiasing: 3
+  m_Antialiasing: 0
   m_AntialiasingQuality: 2
   m_StopNaN: 0
   m_Dithering: 0
@@ -2038,7 +2023,6 @@ Transform:
   m_Children:
   - {fileID: 1959400016}
   - {fileID: 16109942}
-  - {fileID: 2040317323}
   - {fileID: 526712256}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2978,7 +2962,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1894176616
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3223,7 +3207,7 @@ MonoBehaviour:
     requiresNormalPlatform: 0
     requiresEmptyPlatform: 0
     canBeCombo: 1
-  initialSpawnAmount: 50
+  initialSpawnAmount: 12
   platformsPerBoost: 20
   xSlopeRandomizerChance: 20
   ySlopeRandomizer: {x: -2, y: -9}
@@ -3243,54 +3227,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1336702888}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2040317322
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2040317323}
-  - component: {fileID: 2040317324}
-  m_Layer: 0
-  m_Name: AdsManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &2040317323
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2040317322}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1336702888}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2040317324
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2040317322}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bf05d4c46ea3b0043a50c05d8cf9d7a3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _androidGameId: 5653513
-  _iOSGameId: 5653512
-  _testMode: 1
-  rewardedAdsButton: {fileID: 127221601}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

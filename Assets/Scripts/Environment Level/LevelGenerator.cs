@@ -20,7 +20,7 @@ public class LevelGenerator : MonoBehaviour
     public GameObject startingSlope;
     public Transform playerPosition;
     public List<SlopeType> slopeTypes = new List<SlopeType>();
-    public int initialSpawnAmount = 50, platformsPerBoost = 20, xSlopeRandomizerChance = 20;
+    public int initialSpawnAmount = 12, platformsPerBoost = 20, xSlopeRandomizerChance = 20;
     public Vector2 ySlopeRandomizer = new Vector2(3f, 13f), xSlopeRandomizer = new Vector2(-3, 3);
     
     private List<GameObject> _slopesSpawned = new List<GameObject>();

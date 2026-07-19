@@ -15,17 +15,15 @@ public class RespawnManager : MonoBehaviour
     
     void OnEnable()
     {
-        RewardedAdsButton.OnAdComplete += RespawnPlayer;
         RedController.OnPlayerDeath += HandlePlayerDeath;
     }
-    
+
     void OnDisable()
     {
-        RewardedAdsButton.OnAdComplete -= RespawnPlayer;
         RedController.OnPlayerDeath -= HandlePlayerDeath;
     }
-    
-    private void RespawnPlayer()
+
+    public void RespawnPlayer()
     {
         Destroy(_spawnedBlockPrefab);
         
@@ -49,21 +47,17 @@ public class RespawnManager : MonoBehaviour
 
         Rigidbody playerRigidbody = player.GetComponent<Rigidbody>();
         Rigidbody[] rigidbodies = _spawnedBlockPrefab.GetComponentsInChildren<Rigidbody>();
+        Vector3 playerVelocity = playerRigidbody.linearVelocity;
 
         foreach (var rigidbody in rigidbodies)
         {
-            foreach (Rigidbody rb in rigidbodies)
-            {
-                Vector3 randomOffset = new Vector3(
-                    UnityEngine.Random.Range(-1f, 1f),
-                    UnityEngine.Random.Range(-1f, 1f),
-                    UnityEngine.Random.Range(-1f, 1f)
-                );
+            Vector3 randomOffset = new Vector3(
+                UnityEngine.Random.Range(-1f, 1f),
+                UnityEngine.Random.Range(-1f, 1f),
+                UnityEngine.Random.Range(-1f, 1f)
+            );
 
-                rb.linearVelocity = playerRigidbody.linearVelocity + randomOffset;
-            }
-            
-            rigidbody.linearVelocity = playerRigidbody.linearVelocity;
+            rigidbody.linearVelocity = playerVelocity + randomOffset;
         }
     }
 }

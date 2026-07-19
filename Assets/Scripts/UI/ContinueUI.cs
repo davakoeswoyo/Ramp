@@ -1,8 +1,10 @@
+using System.Collections;
 using UnityEngine;
 
 public class ContinueUI : MonoBehaviour
 {
     public GameObject continueUI, deathUI;
+    public float deathScreenDelay = 1f;
 
     void Start()
     {
@@ -11,14 +13,25 @@ public class ContinueUI : MonoBehaviour
 
     void OnEnable()
     {
-        RedController.OnPlayerDeath += ShowDeathUI;
+        RedController.OnPlayerDeath += HandlePlayerDeath;
         RespawnManager.OnPlayerRespawn += HandlePlayerRespawn;
     }
-    
+
     void OnDisable()
     {
-        RedController.OnPlayerDeath -= ShowDeathUI;
+        RedController.OnPlayerDeath -= HandlePlayerDeath;
         RespawnManager.OnPlayerRespawn -= HandlePlayerRespawn;
+    }
+
+    private void HandlePlayerDeath()
+    {
+        StartCoroutine(ShowDeathUIDelayed());
+    }
+
+    private IEnumerator ShowDeathUIDelayed()
+    {
+        yield return new WaitForSeconds(deathScreenDelay);
+        ShowDeathUI();
     }
 
     private void ShowDeathUI()

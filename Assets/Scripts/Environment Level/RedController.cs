@@ -16,6 +16,12 @@ public class RedController : MonoBehaviour
 
     void Start()
     {
+        if (!upDown && !leftRight)
+        {
+            enabled = false;
+            return;
+        }
+
         _startPosition = transform.position;
         
         if (isFlipped)
